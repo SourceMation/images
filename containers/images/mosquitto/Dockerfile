@@ -34,6 +34,8 @@ RUN dnf install -y epel-release && \
 
 RUN groupadd --system --gid 993 mosquitto && \
     useradd --system --uid 993 --gid 993 --home-dir /etc/mosquitto --shell /sbin/nologin --comment "Mosquitto Broker" mosquitto && \
+    chown -R mosquitto:mosquitto /etc/mosquitto && \
+    chmod 755 /etc/mosquitto && \
     mkdir -p /var/log/mosquitto && chmod 740 /var/log/mosquitto && chown mosquitto:mosquitto /var/log/mosquitto && \
     mkdir -p /run/mosquitto && chmod 740 /run/mosquitto && chown mosquitto:mosquitto /run/mosquitto && \
     mkdir -p /mosquitto/log && chmod 740 /mosquitto/log && chown mosquitto:mosquitto /mosquitto/log && \

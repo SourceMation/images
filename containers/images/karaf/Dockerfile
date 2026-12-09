@@ -19,7 +19,9 @@ LABEL name="apache-karaf" \
       io.openshift.tags="karaf rockylinux"
 
 
-RUN dnf -y install java-11-openjdk-headless java-17-openjdk-headless java-21-openjdk-headless gnupg2 && dnf clean all && rm -rf /var/cache/dnf
+RUN dnf -y install java-21-openjdk-headless gnupg2 procps-ng && dnf clean all && rm -rf /var/cache/dnf && \
+    ln -sfn /usr/lib/jvm/jre-21-openjdk /usr/lib/jvm/jre-11-openjdk && \
+    ln -sfn /usr/lib/jvm/jre-21-openjdk /usr/lib/jvm/jre-17-openjdk
 
 
 # Karaf environment variables with PATH
@@ -27,6 +29,7 @@ ENV KARAF_INSTALL_PATH /opt
 ENV KARAF_HOME $KARAF_INSTALL_PATH/apache-karaf
 ENV KARAF_EXEC exec
 ENV PATH $PATH:$KARAF_HOME/bin
+ENV JAVA_HOME /usr/lib/jvm/jre-21-openjdk
 
 ENV KARAF_VERSION=4.5.0
 

@@ -21,6 +21,8 @@ LABEL name="quarkus" \
       io.k8s.description="Provides Quarkus on Rocky Linux 9" \
       io.openshift.tags="quarkus rockylinux"
 
+RUN dnf install -y --setopt=install_weak_deps=False --allowerasing java-21-openjdk-devel git curl unzip && \
+    dnf clean all
 
 RUN useradd -ms /bin/bash quarkus
 USER quarkus
@@ -33,13 +35,12 @@ RUN curl -sL https://sh.jbang.dev -o jbang.sh && \
     cat jbang.sh | bash -s - app setup
 
 # modify the PATH to include jbang
-ENV PATH="/home/quarkus/.jbang/bin:/home/quarkus/.jbang/currentjdk/bin:${PATH}"
+ENV PATH="/home/quarkus/.jbang/bin:${PATH}"
+ENV MAVEN_ARGS="-Dquarkus.package.jar.type=uber-jar"
 
 # Trust the Quarkus Maven repo and Install Quarkus CLI
 RUN mkdir -p /home/quarkus/.local/bin && \
     cd /home/quarkus/.local/bin && \
-    jbang jdk install 21 && \
-    jbang jdk default 21 && \
     jbang trust add https://repo1.maven.org/maven2/io/quarkus/quarkus-cli/ && \
     jbang app install --name quarkus https://repo1.maven.org/maven2/io/quarkus/quarkus-cli/${QUARKUS_VERSION}/quarkus-cli-${QUARKUS_VERSION}-runner.jar
 

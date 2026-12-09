@@ -23,8 +23,12 @@ RUN VERSION=$(echo ${REDIS_VERSION} | sed -e "s/^v//g"); \
         sed -ri 's!cd jemalloc && ./configure !&'"$extraJemallocConfigureFlags"' !' /tmp/redis-${VERSION}/deps/Makefile; \
     fi; \
     export BUILD_TLS=yes; \
-    make -C redis-${VERSION} all; \
-    make -C redis-${VERSION} install
+    if [ -f redis-${VERSION}/scripts/build.sh ]; then \
+        make -C redis-${VERSION} install redis; \
+    else \
+        make -C redis-${VERSION} all; \
+        make -C redis-${VERSION} install; \
+    fi
 
 FROM docker.io/sourcemation/debian-13-slim:latest
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]

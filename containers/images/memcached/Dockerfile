@@ -18,6 +18,7 @@ RUN apt-get update \
       gcc \
       make \
       perl \
+      pkg-config \
       libc6-dev  \
       libevent-dev \
       libseccomp-dev \
