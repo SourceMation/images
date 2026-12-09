@@ -5,7 +5,7 @@ ARG BUILD_DATE
 ARG TARGETARCH
 
 # YOU MUST CHANGE IT MANUALLY HERE AND IN THE LABEL!
-ARG QUARKUS_VERSION=4.0.0
+ARG QUARKUS_VERSION=4.0.1
 
 LABEL name="quarkus" \
       vendor="Sourcemation" \
@@ -15,7 +15,7 @@ LABEL name="quarkus" \
       architecture="$TARGETARCH" \
       summary="Quarkus development container on RL9" \
       description="Provides Quarkus development container on Rocky Linux 9" \
-      version="4.0.0" \
+      version="4.0.1" \
       org.opencontainers.image.source="https://github.com/Sourcemation/images" \
       io.k8s.display-name="Quarkus on EL9 Container" \
       io.k8s.description="Provides Quarkus on Rocky Linux 9" \
@@ -29,7 +29,7 @@ WORKDIR /home/quarkus
 # Install Quarkus with JBang - Bang bang!
 # install jbang
 RUN curl -sL https://sh.jbang.dev -o jbang.sh && \
-    sha256sum --check <( echo "f341d90cbe59342d77abb22aac56ee7d8e01eae1f68f886b9ca84fcce6d48838 jbang.sh" ) && \
+    sha256sum --check <( echo "23b792e4742c72372403801de0b43c6cf7022ea4e9ae52a81e0989c624c51360 jbang.sh" ) && \
     cat jbang.sh | bash -s - app setup
 
 # modify the PATH to include jbang
